@@ -82,7 +82,10 @@ async function getWeatherByCoordinates(latitude, longitude) {
     const params = new URLSearchParams({
         latitude,
         longitude,
-        current: 'temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,rain,weather_code'
+        current: 'temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,rain,weather_code',
+        hourly: 'temperature_2m',
+        forecast_days: '2',
+        timezone: 'auto'
     });
 
     const url = OPEN_METEO_API_URL + params.toString();
@@ -98,6 +101,18 @@ async function getWeatherByCoordinates(latitude, longitude) {
         throw new Error('Weather API returned incomplete current conditions');
     }
 
+    const hourlyTimes = data.hourly?.time;
+    const hourlyTemperatures = data.hourly?.temperature_2m;
+    if (!Array.isArray(hourlyTimes) || !Array.isArray(hourlyTemperatures) ||
+        hourlyTimes.length !== hourlyTemperatures.length) {
+        throw new Error('Weather API returned incomplete hourly forecast');
+    }
+
+    const firstForecastIndex = hourlyTimes.findIndex(time => time >= current.time);
+    if (firstForecastIndex === -1) {
+        throw new Error('Weather API returned no upcoming hourly forecast');
+    }
+
     return {
         temperature: current.temperature_2m,
         feelsLike: current.apparent_temperature,
@@ -107,6 +122,10 @@ async function getWeatherByCoordinates(latitude, longitude) {
         weatherCode: current.weather_code,
         description: weatherDescriptions[current.weather_code] ?? 'Unknown weather',
         time: current.time,
+        forecast: {
+            times: hourlyTimes.slice(firstForecastIndex, firstForecastIndex + 24),
+            temperatures: hourlyTemperatures.slice(firstForecastIndex, firstForecastIndex + 24)
+        },
         coordinates: {
             latitude,
             longitude

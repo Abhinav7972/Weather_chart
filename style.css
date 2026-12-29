@@ -24,13 +24,28 @@ body {
 #main-container {
     display: flex;
     flex-direction: column;
-    width: min(500px, calc(100% - 32px));
+    width: min(760px, calc(100% - 32px));
     margin: 50px auto;
     padding: 20px;
     border: 1px solid var(--color-border);
     border-radius: 10px;
     background-color: var(--color-surface);
     box-shadow: 0 8px 24px rgba(36, 55, 70, 0.08);
+}
+
+#main-container h1 {
+    margin: 0;
+}
+
+.intro {
+    margin: 8px 0 24px;
+    color: #526777;
+}
+
+#weather-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
 }
 
 #controls {
@@ -62,6 +77,11 @@ body {
     cursor: pointer;
 }
 
+#controls button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
 #controls button:hover {
     background-color: var(--color-accent-hover);
 }
@@ -75,6 +95,71 @@ body {
     width: 100%;
     margin-top: 20px;
     padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: var(--color-surface);
+}
+
+#chart-container h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+}
+
+#status-message {
+    min-height: 1.5em;
+    margin: 12px 0 0;
+    color: var(--color-accent-hover);
+}
+
+#weather-results {
+    margin-top: 16px;
+}
+
+#current-weather {
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: var(--color-muted);
+}
+
+#current-weather h2 {
+    margin: 0;
+}
+
+#weather-description {
+    margin: 6px 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+#current-time {
+    margin: 0;
+    color: #526777;
+    font-size: 0.9rem;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+}
+
+.weather-details div {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--color-surface);
+}
+
+.weather-details dt {
+    color: #526777;
+    font-size: 0.85rem;
+}
+
+.weather-details dd {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+    font-weight: 600;
 }
 
 #chart-container canvas {

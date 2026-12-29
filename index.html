@@ -9,24 +9,58 @@
 <body>
 
 
-    <div id="main-container">
-     
-    <div id="controls">
-    <input type="text">
-    <button>Get weather</button>
-    </div>
-    
-    <div id="chart-container">
-        <canvas id="myChart"></canvas>
-    </div>
+    <main id="main-container">
+        <h1>Weather charts</h1>
+        <p class="intro">Search for a location to see current conditions and the next 24 hours.</p>
 
-    </div>
-    
+        <form id="weather-form">
+            <label for="location-input">City or location</label>
+            <div id="controls">
+                <input id="location-input" type="text" placeholder="e.g. Amravati" required>
+                <button type="submit">Get weather</button>
+            </div>
+        </form>
 
+        <p id="status-message" role="status" aria-live="polite"></p>
+
+        <section id="weather-results" aria-live="polite" hidden>
+            <div id="current-weather">
+                <h2 id="location-name"></h2>
+                <p id="weather-description"></p>
+                <p id="current-time"></p>
+                <dl class="weather-details">
+                    <div>
+                        <dt>Temperature</dt>
+                        <dd id="temperature"></dd>
+                    </div>
+                    <div>
+                        <dt>Feels like</dt>
+                        <dd id="feels-like"></dd>
+                    </div>
+                    <div>
+                        <dt>Humidity</dt>
+                        <dd id="humidity"></dd>
+                    </div>
+                    <div>
+                        <dt>Wind</dt>
+                        <dd id="wind-speed"></dd>
+                    </div>
+                    <div>
+                        <dt>Rain</dt>
+                        <dd id="rain"></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div id="chart-container">
+                <h2>Temperature forecast</h2>
+                <canvas id="myChart" aria-label="Hourly temperature forecast chart" role="img"></canvas>
+            </div>
+        </section>
+    </main>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
-<script src="api-key.js" type="module"></script>
-<script src="weather-api.js" type="module"></script>
+<script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
 <script src="main.js" type="module"></script>
 </body>
 </html>
